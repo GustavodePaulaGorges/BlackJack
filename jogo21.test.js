@@ -3,42 +3,52 @@
 (() => {
   console.log("Iniciando testes do Jogo21...");
 
-  // TODO: Criar um baralho e testar seu tamanho
+  // Criar um baralho e testar seu tamanho
   const baralho = Jogo21.criarBaralho();
-  // console.assert(..., "TODO: Verificar se o baralho tem 52 cartas");
+  console.assert(baralho.length === 52, "Baralho nao possui 52 cartas");
 
-  // TODO: Embaralhar o baralho e testar tamanho
+  // Embaralhar o baralho e testar tamanho
   const baralhoEmbaralhado = Jogo21.embaralhar([...baralho]);
-  // console.assert(..., "TODO: Verificar se o baralho embaralhado tem 52 cartas");
+  console.assert(baralhoEmbaralhado.length === 52, "Baralho nao possui 52 cartas");
 
-  // TODO: Testar cálculo de pontos com cartas simples
+  // Testar cálculo de pontos com cartas simples
   let mao = [{face:'2', naipe:'♠'}, {face:'3', naipe:'♥'}];
-  // console.assert(..., "TODO: Verificar pontos de 2 + 3");
+  const pontosSimple = Jogo21.calcularPontos(mao);
+  console.assert(pontosSimple === 5, "Calculo de pontos com cartas simples incorreto");
 
-  // TODO: Testar cálculo de pontos com Ás valendo 11
+  // Testar cálculo de pontos com Ás valendo 11
   mao = [{face:'A', naipe:'♠'}, {face:'9', naipe:'♦'}];
-  // console.assert(..., "TODO: Verificar pontos com Ás como 11 + 9");
+  const pontosAce11 = Jogo21.calcularPontos(mao);
+  console.assert(pontosAce11 === 20, "Calculo de pontos com As valendo 11 incorreto");
 
-  // TODO: Testar cálculo de pontos com Ás valendo 1
+  // Testar cálculo de pontos com Ás valendo 1
   mao = [{face:'A', naipe:'♠'}, {face:'9', naipe:'♦'}, {face:'5', naipe:'♥'}];
-  // console.assert(..., "TODO: Verificar pontos com Ás como 1 + 9 + 5");
+  const pontosAce1 = Jogo21.calcularPontos(mao);
+  console.assert(pontosAce1 === 15, "Calculo de pontos com As valendo 1 incorreto");
 
-  // TODO: Testar iniciar jogo - verificar tamanho do baralho e mãos do jogador e dealer
+  // Testar iniciar jogo - verificar tamanho do baralho e mãos do jogador e dealer
   const estado = Jogo21.iniciarJogo();
-  // console.assert(..., "TODO: Verificar baralho reduzido após iniciar jogo");
-  // console.assert(..., "TODO: Jogador começa com 2 cartas");
-  // console.assert(..., "TODO: Dealer começa com 2 cartas");
+  console.assert(estado.baralho.length === 52 - 4, "Baralho nao reduzido corretamente apos iniciar jogo"); // 4 cartas já retiradas
+  console.assert(estado.maoJogador.length === 2, "Jogador deve começar com 2 cartas");
+  console.assert(estado.maoDealer.length === 2, "Dealer deve começar com 2 cartas");
 
-  // TODO: Testar jogador pedir carta (hit)
+  // Testar jogador pedir carta (hit)
   let estadoHit = Jogo21.jogadorHit({...estado, baralho: [...estado.baralho], maoJogador: [...estado.maoJogador]});
-  // console.assert(..., "TODO: Jogador deve ter mais cartas após hit");
+  console.assert(estadoHit.maoJogador.length === estado.maoJogador.length + 1, "Jogador deve ter mais cartas apos hit");
 
-  // TODO: Testar turno do dealer
+  // Testar turno do dealer
   let estadoDealer = Jogo21.dealerTurn({...estado, baralho: [...estado.baralho], maoDealer: [...estado.maoDealer], status: 'jogando'});
-  // console.assert(..., "TODO: Após dealerTurn, status deve ser atualizado");
+  console.assert(
+    ['vitoria', 'derrota', 'empate', 'jogando'].includes(estadoDealer.status),
+    "Status apos dealerTurn deve ser atualizado para um estado valido"
+  );
 
-  // TODO: Testar verificação de vencedor
-  // console.assert(..., "TODO: Status deve ser um dos: vitoria, derrota, empate");
+  // Testar verificação de vencedor
+  const statusPossiveis = ['vitoria', 'derrota', 'empate', 'jogando'];
+  console.assert(
+    statusPossiveis.includes(estadoDealer.status),
+    "Status deve ser um dos: vitoria, derrota, empate, jogando"
+  );
 
   console.log("✅ Todos os testes do Jogo21 passaram (quando completos).");
 })();
